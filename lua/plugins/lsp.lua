@@ -1,22 +1,20 @@
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
-require("lspconfig").pyright.setup{
+
+-- Set global defaults for all LSP clients
+vim.lsp.config("*", {
 	capabilities = capabilities,
+})
+
+local servers = {
+	"pyright",
+	"texlab",
+	"nixd",
+	"lua_ls",
+	"clangd",
+	"rust_analyzer",
+	"gopls",
 }
-require("lspconfig").texlab.setup{
-	capabilities = capabilities,
-}
-require("lspconfig").nixd.setup{
-	capabilities = capabilities,
-}
-require("lspconfig").lua_ls.setup{
-	capabilities = capabilities,
-}
-require("lspconfig").clangd.setup{
-	capabilities = capabilities,
-}
-require("lspconfig").rust_analyzer.setup{
-	capabilities = capabilities,
-}
-require("lspconfig").gopls.setup{
-	capabilities = capabilities,
-}
+
+for _, server in ipairs(servers) do
+	vim.lsp.enable(server)
+end
